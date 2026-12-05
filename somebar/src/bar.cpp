@@ -117,7 +117,8 @@ void Bar::show(wl_output* output)
 	auto anchor = topbar ? ZWLR_LAYER_SURFACE_V1_ANCHOR_TOP : ZWLR_LAYER_SURFACE_V1_ANCHOR_BOTTOM;
 	zwlr_layer_surface_v1_set_anchor(_layerSurface.get(),
 		anchor | ZWLR_LAYER_SURFACE_V1_ANCHOR_LEFT | ZWLR_LAYER_SURFACE_V1_ANCHOR_RIGHT);
-
+zwlr_layer_surface_v1_set_margin(_layerSurface.get(),
+		topbar ? marginY : 0, marginX, topbar ? 0 : marginY, marginX);
 	auto barSize = barfont.height + paddingY * 2;
 	zwlr_layer_surface_v1_set_size(_layerSurface.get(), 0, barSize);
 	zwlr_layer_surface_v1_set_exclusive_zone(_layerSurface.get(), barSize);
@@ -245,18 +246,14 @@ void Bar::renderTags()
 			tag.state & TagState::Active ? colorActive : colorInactive,
 			tag.state & TagState::Urgent);
 		renderComponent(tag.component);
-		auto indicators = std::min(tag.numClients, static_cast<int>(_bufs->height/2));
-		for (auto ind = 0; ind < indicators; ind++) {
-			auto w = ind == tag.focusedClient ? 7 : 1;
-			cairo_move_to(_painter, tag.component.x, ind*2+0.5);
-			cairo_rel_line_to(_painter, w, 0);
-			cairo_close_path(_painter);
-			cairo_set_line_width(_painter, 1);
-			cairo_stroke(_painter);
+		if (tag.numClients > 0) {
+			beginFg();
+			cairo_rectangle(_painter, tag.component.x, _bufs->height - underlineH,
+				tag.component.width() + paddingX*2, underlineH);
+			cairo_fill(_painter);
 		}
 	}
 }
-
 void Bar::renderStatus()
 {
 	pango_cairo_update_layout(_painter, _statusCmp.pangoLayout.get());

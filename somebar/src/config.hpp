@@ -6,8 +6,12 @@
 
 constexpr bool topbar = true;
 
-constexpr int paddingX = 12;
+constexpr int paddingX = 10;
 constexpr int paddingY = 4;
+constexpr int marginY = 2;  // gap between bar and left/right screen edges
+constexpr int marginX = 10;  // gap between bar and the top (or bottom) screen edge
+constexpr int underlineH = 2;  // underline thickness in px
+
 
 // See https://docs.gtk.org/Pango/type_func.FontDescription.from_string.html
 constexpr const char* font = "JetBrains Mono Nerd Font 12";
