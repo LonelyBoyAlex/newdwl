@@ -2172,6 +2172,13 @@ mapnotify(struct wl_listener *listener, void *data)
 	} else {
 		applyrules(c);
 	}
+/* center new floating windows on the usable area of their monitor */
+	if (c->isfloating && c->mon && !c->isfullscreen)
+		resize(c, (struct wlr_box){
+			.x = c->mon->w.x + (c->mon->w.width - c->geom.width) / 2,
+			.y = c->mon->w.y + (c->mon->w.height - c->geom.height) / 2,
+			.width = c->geom.width, .height = c->geom.height}, 0);
+
 	printstatus();
 
 unset_fullscreen:

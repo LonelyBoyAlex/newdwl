@@ -24,6 +24,7 @@ static const Rule rules[] = {
 	/* app_id             title       tags mask     isfloating   monitor */
 	{ "Gimp_EXAMPLE",     NULL,       0,            1,           -1 }, /* Start on currently visible tags floating, not tiled */
 	{ "firefox_EXAMPLE",  NULL,       1 << 8,       0,           -1 }, /* Start on ONLY tag "9" */
+	{ "xdg-desktop-portal-gtk",  NULL,  0,         1,          -1 },
     /* default/example rule: can be changed but cannot be eliminated; at least one rule must exist */
 };
 
@@ -127,10 +128,16 @@ static const char *bridown[] = { "brightnessctl", "set", "5%-", NULL };
 static const char *volup[]   = { "wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "5%+", NULL };
 static const char *voldown[] = { "wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "5%-", NULL };
 static const char *volmute[] = { "wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle", NULL };
+//static const char *powercmd[] = { "$HOME/newdwl/scripts/powermenu.sh", NULL };
+static const char *powercmd[] = {
+    "sh", "-c", "$HOME/newdwl/scripts/powermenu.sh", NULL
+};
+
 
 static const Key keys[] = {
 	/* modifier                  key                  function          argument */
 	{ MODKEY,                    XKB_KEY_p,           spawn,            {.v = menucmd} },
+	{ MODKEY,                    XKB_KEY_BackSpace,           spawn,            {.v = powercmd} },
 	{ MODKEY,                    XKB_KEY_b,           spawn,            {.v = foxcmd} },
 	{ MODKEY,                    XKB_KEY_space,           spawn,            {.v = menucmd2} },
 	{ MODKEY, XKB_KEY_Return,      spawn,            {.v = termcmd} },

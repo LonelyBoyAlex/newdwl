@@ -1,5 +1,14 @@
 #!/bin/sh
-swaybg -i "$HOME/newdwl/wallpaper.png" &
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=dwl
+systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+systemctl --user start dwl-session.target
+# polkit agent (mate-polkit: confirm the path with rpm -ql mate-polkit)
+for p in /usr/libexec/polkit-mate-authentication-agent-1 \
+         /usr/lib/mate-polkit/polkit-mate-authentication-agent-1; do
+    [ -x "$p" ] && { "$p" <&- & break; }
+done
+
+swaybg -i "$HOME/newdwl/wallpaper.png" <&- &
 
 status() {
     vol=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null)
