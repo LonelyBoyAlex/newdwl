@@ -1,0 +1,18 @@
+{
+  "targets": {
+    "/home/papa/newdwl/somebar/build/somebar": {
+      "destination": "{bindir}/somebar",
+      "tag": "runtime",
+      "subproject": null,
+      "install_rpath": null,
+      "build_rpaths": []
+    }
+  },
+  "man": {
+    "/home/papa/newdwl/somebar/somebar.1": {
+      "destination": "{mandir}/man1/somebar.1",
+      "tag": "man",
+      "subproject": null
+    }
+  }
+}
