@@ -1,3 +1,3 @@
 #!/usr/bin/bash
-dwl -s somebar &
-dwmblocks &
+
+dwl -s "$HOME/newdwl/scripts/bar.sh"
