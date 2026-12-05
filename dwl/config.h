@@ -8,9 +8,9 @@ static const int sloppyfocus               = 1;  /* focus follows mouse */
 static const int bypass_surface_visibility = 0;  /* 1 means idle inhibitors will disable idle tracking even if it's surface isn't visible  */
 static const unsigned int borderpx         = 1;  /* border pixel of windows */
 static const unsigned int snap             = 32; /* snap pixel */
-static const float rootcolor[]             = COLOR(0x222222ff);
-static const float bordercolor[]           = COLOR(0x444444ff);
-static const float focuscolor[]            = COLOR(0x005577ff);
+static const float rootcolor[]             = COLOR(0x3c3836ff);
+static const float bordercolor[]           = COLOR(0x665c54ff);
+static const float focuscolor[]            = COLOR(0xebdbb2ff);
 static const float urgentcolor[]           = COLOR(0xff0000ff);
 static const float fullscreen_bg[]         = {0.0f, 0.0f, 0.0f, 1.0f}; /* You can also use glsl colors */
 
@@ -119,10 +119,19 @@ static const char *termcmd[] = { "foot", NULL };
 static const char *menucmd[] = { "wmenu-run", NULL };
 static const char *menucmd2[] = { "fuzzel", NULL };
 static const char *filemgr[] = { "thunar", NULL };
+static const char *foxcmd[] = { "firefox", NULL };
+static const int gappx = 10;   /* gap between windows and to the screen edge */
+
+static const char *briup[]   = { "brightnessctl", "set", "5%+", NULL };
+static const char *bridown[] = { "brightnessctl", "set", "5%-", NULL };
+static const char *volup[]   = { "wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "5%+", NULL };
+static const char *voldown[] = { "wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "5%-", NULL };
+static const char *volmute[] = { "wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle", NULL };
 
 static const Key keys[] = {
 	/* modifier                  key                  function          argument */
 	{ MODKEY,                    XKB_KEY_p,           spawn,            {.v = menucmd} },
+	{ MODKEY,                    XKB_KEY_b,           spawn,            {.v = foxcmd} },
 	{ MODKEY,                    XKB_KEY_space,           spawn,            {.v = menucmd2} },
 	{ MODKEY, XKB_KEY_Return,      spawn,            {.v = termcmd} },
 	{ MODKEY,                    XKB_KEY_j,           focusstack,       {.i = +1} },
@@ -156,7 +165,21 @@ static const Key keys[] = {
 	TAGKEYS(                     XKB_KEY_7,           6),
 	TAGKEYS(                     XKB_KEY_8,           7),
 	TAGKEYS(                     XKB_KEY_9,           8),
-	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_q,           quit,             {0} },
+	{ MODKEY|WLR_MODIFIER_CTRL, XKB_KEY_Delete,           quit,             {0} },
+
+/* fn keys */
+{ 0, XKB_KEY_XF86MonBrightnessUp,   spawn, {.v = briup} },
+{ 0, XKB_KEY_XF86MonBrightnessDown, spawn, {.v = bridown} },
+{ 0, XKB_KEY_XF86AudioRaiseVolume,  spawn, {.v = volup} },
+{ 0, XKB_KEY_XF86AudioLowerVolume,  spawn, {.v = voldown} },
+{ 0, XKB_KEY_XF86AudioMute,         spawn, {.v = volmute} },
+/* Super + [ / ] for brightness */
+{ WLR_MODIFIER_LOGO, XKB_KEY_bracketright, spawn, {.v = briup} },
+{ WLR_MODIFIER_LOGO, XKB_KEY_bracketleft,  spawn, {.v = bridown} },
+
+
+ { MODKEY, XKB_KEY_bracketleft,  shiftview, {.i = -1} },
+ { MODKEY, XKB_KEY_bracketright, shiftview, {.i = +1} },
 
 	/* Ctrl-Alt-Backspace and Ctrl-Alt-Fx used to be handled by X server */
 	{ WLR_MODIFIER_CTRL|WLR_MODIFIER_ALT,XKB_KEY_BackSpace, quit, {0} },

@@ -395,7 +395,7 @@ static Monitor *xytomon(double x, double y);
 static void xytonode(double x, double y, struct wlr_surface **psurface,
 		Client **pc, LayerSurface **pl, double *nx, double *ny);
 static void zoom(const Arg *arg);
-
+static void shiftview(const Arg *arg); /* added for bracket shift workspaces*/
 /* variables */
 static pid_t child_pid = -1;
 static int locked;
@@ -3261,7 +3261,7 @@ tagmon(const Arg *arg)
 void
 tile(Monitor *m)
 {
-	int i, n = 0, mw, my, ty;
+	int i, n = 0, mw, my, ty, r, sx, ax, ay, aw, ah;
 	Client *c;
 
 	wl_list_for_each(c, &clients, link)
@@ -3270,27 +3270,36 @@ tile(Monitor *m)
 	if (n == 0)
 		return;
 
+	/* usable area after outer gaps */
+	ax = m->w.x + gappx;
+	ay = m->w.y + gappx;
+	aw = m->w.width - 2 * gappx;
+	ah = m->w.height - 2 * gappx;
+
 	if (n > m->nmaster)
-		mw = m->nmaster ? (int)roundf(m->w.width * m->mfact) : 0;
+		mw = m->nmaster ? (int)roundf((aw - gappx) * m->mfact) : 0;
 	else
-		mw = m->w.width;
+		mw = aw;
+	sx = mw ? mw + gappx : 0; /* stack column x offset, includes inner gap */
+
 	i = my = ty = 0;
 	wl_list_for_each(c, &clients, link) {
 		if (!VISIBLEON(c, m) || c->isfloating || c->isfullscreen)
 			continue;
 		if (i < m->nmaster) {
-			resize(c, (struct wlr_box){.x = m->w.x, .y = m->w.y + my, .width = mw,
-				.height = (m->w.height - my) / (MIN(n, m->nmaster) - i)}, 0);
-			my += c->geom.height;
+			r = MIN(n, m->nmaster) - i;
+			resize(c, (struct wlr_box){.x = ax, .y = ay + my, .width = mw,
+				.height = (ah - my - gappx * (r - 1)) / r}, 0);
+			my += c->geom.height + gappx;
 		} else {
-			resize(c, (struct wlr_box){.x = m->w.x + mw, .y = m->w.y + ty,
-				.width = m->w.width - mw, .height = (m->w.height - ty) / (n - i)}, 0);
-			ty += c->geom.height;
+			r = n - i;
+			resize(c, (struct wlr_box){.x = ax + sx, .y = ay + ty,
+				.width = aw - sx, .height = (ah - ty - gappx * (r - 1)) / r}, 0);
+			ty += c->geom.height + gappx;
 		}
 		i++;
 	}
 }
-
 void
 togglefloating(const Arg *arg)
 {
@@ -3334,6 +3343,22 @@ toggleview(const Arg *arg)
 	arrange(selmon);
 	printstatus();
 }
+/*change tags using bracket*/
+void
+shiftview(const Arg *arg)
+{
+	Arg a;
+	unsigned int cur = selmon->tagset[selmon->seltags] & TAGMASK;
+
+	if (!cur)
+		return;
+	if (arg->i > 0) /* next tag, wraps from last to first */
+		a.ui = ((cur << 1) | (cur >> (TAGCOUNT - 1))) & TAGMASK;
+	else            /* previous tag, wraps from first to last */
+		a.ui = ((cur >> 1) | (cur << (TAGCOUNT - 1))) & TAGMASK;
+	view(&a);
+}
+
 
 void
 transactionapply(void)
