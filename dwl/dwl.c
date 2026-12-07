@@ -396,6 +396,10 @@ static void xytonode(double x, double y, struct wlr_surface **psurface,
 		Client **pc, LayerSurface **pl, double *nx, double *ny);
 static void zoom(const Arg *arg);
 static void shiftview(const Arg *arg); /* added for bracket shift workspaces*/
+static void shifttag(const Arg *arg); /* workspace switching with alt/shift/[] */
+static void shifttagview(const Arg *arg);
+
+
 /* variables */
 static pid_t child_pid = -1;
 static int locked;
@@ -3366,6 +3370,41 @@ shiftview(const Arg *arg)
 	view(&a);
 }
 
+//shuffle active window rhrough tags
+void
+shifttag(const Arg *arg) /* send window, stay on current tag */
+{
+	Client *sel = focustop(selmon);
+	uint32_t cur;
+
+	if (!sel || !(cur = sel->tags & TAGMASK))
+		return;
+	if (arg->i > 0)
+		sel->tags = ((cur << 1) | (cur >> (TAGCOUNT - 1))) & TAGMASK;
+	else
+		sel->tags = ((cur >> 1) | (cur << (TAGCOUNT - 1))) & TAGMASK;
+	focusclient(focustop(selmon), NULL, 1);
+	arrange(selmon);
+	printstatus();
+}
+
+void
+shifttagview(const Arg *arg) /* send window and follow it */
+{
+	Client *sel = focustop(selmon);
+	uint32_t cur;
+	Arg a;
+
+	if (!sel || !(cur = sel->tags & TAGMASK))
+		return;
+	if (arg->i > 0)
+		sel->tags = ((cur << 1) | (cur >> (TAGCOUNT - 1))) & TAGMASK;
+	else
+		sel->tags = ((cur >> 1) | (cur << (TAGCOUNT - 1))) & TAGMASK;
+
+	a.ui = sel->tags;
+	view(&a);
+}
 
 void
 transactionapply(void)

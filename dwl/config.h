@@ -187,6 +187,11 @@ static const Key keys[] = {
 
  { MODKEY, XKB_KEY_bracketleft,  shiftview, {.i = -1} },
  { MODKEY, XKB_KEY_bracketright, shiftview, {.i = +1} },
+{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_bracketleft,  shifttagview, {.i = -1} },
+{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_bracketright, shifttagview, {.i = +1} },
+{ MODKEY|WLR_MODIFIER_LOGO,  XKB_KEY_bracketleft,  shifttag,     {.i = -1} },
+{ MODKEY|WLR_MODIFIER_LOGO,  XKB_KEY_bracketright, shifttag,     {.i = +1} },
+
 
 	/* Ctrl-Alt-Backspace and Ctrl-Alt-Fx used to be handled by X server */
 	{ WLR_MODIFIER_CTRL|WLR_MODIFIER_ALT,XKB_KEY_BackSpace, quit, {0} },

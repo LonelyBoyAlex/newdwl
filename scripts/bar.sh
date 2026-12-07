@@ -10,6 +10,8 @@ done
 
 swaybg -i "$HOME/newdwl/wallpaper.png" <&- &
 
+pactl load-module module-switch-on-connect &
+
 status() {
     vol=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null)
     case "$vol" in
