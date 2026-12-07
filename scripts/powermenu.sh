@@ -38,14 +38,14 @@ ENTRIES="󰐥  Poweroff
 FUZZEL_ARGS=(
     --dmenu
     --prompt="$PROMPT"
-    --font="$FONT"
+    #--font="$FONT"
     --lines="$LINES"
-    --background="$BG"
-    --text-color="$FG"
-    --selection-color="$SEL_BG"
-    --selection-text-color="$SEL_FG"
-    --border-color="$BORDER"
-    --border-width=2
+    #--background="$BG"
+    #--text-color="$FG"
+    #--selection-color="$SEL_BG"
+    #--selection-text-color="$SEL_FG"
+    #--border-color="$BORDER"
+    #--border-width=2
 )
 
 # ── Show menu ────────────────────────────────────────────────
