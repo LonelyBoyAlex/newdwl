@@ -3,13 +3,13 @@
 # powermenu.sh — dwl + fuzzel power menu
 
 # ── Gruvbox Material Soft Dark ──────────────────────────────
-FONT="JetBrains Mono Nerd Font:size=16"
+FONT="JetBrains Mono Nerd Font Propo:size=16"
 
-BG="32302fff"
-FG="d4be98ff"
-SEL_BG="d8a657ff"
-SEL_FG="32302fff"
-BORDER="ebdbb2ff"
+#BG="32302fff"
+#FG="d4be98ff"
+#SEL_BG="d8a657ff"
+#SEL_FG="32302fff"
+#BORDER="ebdbb2ff"
 
 PROMPT="  Power:"
 LINES=4
@@ -29,10 +29,10 @@ logout_cmd() {
 }
 
 # ── Menu entries ─────────────────────────────────────────────
-ENTRIES="󰐥  Poweroff
-󰌾  Lock
-󰜉  Reboot
-󰍃  Logout"
+ENTRIES="  󰐥  Poweroff
+  󰌾  Lock
+  󰜉  Reboot
+  󰍃  Logout"
 
 # ── Fuzzel arguments ─────────────────────────────────────────
 FUZZEL_ARGS=(

@@ -9,6 +9,7 @@ for p in /usr/libexec/polkit-mate-authentication-agent-1 \
 done
 
 swaybg -i "$HOME/newdwl/wallpaper.png" <&- &
+mako &
 
 pactl load-module module-switch-on-connect &
 

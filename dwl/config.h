@@ -135,9 +135,15 @@ static const char *powercmd[] = {
 static const char *wallpapercmd[] = {
   "sh", "-c", "$HOME/newdwl/scripts/wallpaperfuz.sh", NULL
 };
+static const char *screenshotcmd[] = {
+  "sh", "-c", "$HOME/newdwl/scripts/screenshot.sh", NULL
+};
+
 
 static const Key keys[] = {
   /* modifier                  key                  function          argument */
+  { 0,                    XKB_KEY_Print, spawn, {.v = screenshotcmd} },
+  { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_S, spawn, {.v = screenshotcmd} },
   { MODKEY,                    XKB_KEY_p,           spawn,            {.v = menucmd} },
   { MODKEY,                    XKB_KEY_BackSpace,           spawn,            {.v = powercmd} },
   { MODKEY,                    XKB_KEY_b,           spawn,            {.v = foxcmd} },

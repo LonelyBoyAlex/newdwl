@@ -160,17 +160,22 @@ void Bar::setTitle(const std::string& title)
 {
 	_titleCmp.setText(title);
 }
+
 void Bar::setStatus(const std::string& status)
 {
-	char *buf;
-	GError *error = NULL;
-	PangoAttrList *attrs;
-	if (pango_parse_markup(status.c_str(), -1, 0, &attrs, &buf, NULL, &error)) {
+	char *buf = nullptr;
+	GError *error = nullptr;
+	PangoAttrList *attrs = nullptr;
+	if (pango_parse_markup(status.c_str(), -1, 0, &attrs, &buf, nullptr, &error)) {
 		_statusCmp.setText(buf);
 		_statusCmp.setAttributes(attrs);
+		pango_attr_list_unref(attrs); // layout holds its own ref
+		g_free(buf);
 	}
 	else {
 		_statusCmp.setText(error->message);
+		_statusCmp.setAttributes(nullptr);
+		g_error_free(error);
 	}
 }
 
@@ -328,3 +333,4 @@ BarComponent Bar::createComponent(const std::string &initial)
 	res.setText(initial);
 	return res;
 }
+
