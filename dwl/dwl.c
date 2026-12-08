@@ -2152,7 +2152,8 @@ mapnotify(struct wl_listener *listener, void *data)
 	}
 
 	/* Insert this client into client lists. */
-	wl_list_insert(&clients, &c->link);
+	//wl_list_insert(&clients, &c->link);
+	wl_list_insert(clients.prev, &c->link);   /* append at the tail instead of the head */
 	wl_list_insert(&fstack, &c->flink);
 
 	c->foreign_toplevel_handle = wlr_ext_foreign_toplevel_handle_v1_create(
