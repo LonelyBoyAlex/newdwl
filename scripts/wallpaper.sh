@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 # wallpaper-picker — FZF + Sixel cache + swaybg
 
@@ -103,9 +102,13 @@ SELECTED=$(
 # Update wallpaper symlink
 ln -sfn -- "$SELECTED" "$LINK"
 
-# Apply wallpaper
+### Apply wallpaper
+###pkill -x swaybg 2>/dev/null || true
+###swaybg -i "$SELECTED" -m fill </dev/null >/dev/null 2>&1 &
+
+# Apply wallpaper (setsid -f detaches it from this terminal's session)
 pkill -x swaybg 2>/dev/null || true
-swaybg -i "$SELECTED" -m fill </dev/null >/dev/null 2>&1 &
+setsid -f swaybg -i "$SELECTED" -m fill </dev/null >/dev/null 2>&1
 
 echo "Applied: $(basename "$SELECTED")"
 

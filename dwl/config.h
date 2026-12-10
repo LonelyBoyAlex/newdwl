@@ -135,6 +135,10 @@ static const char *powercmd[] = {
 static const char *wallpapercmd[] = {
   "sh", "-c", "$HOME/newdwl/scripts/wallpaperfuz.sh", NULL
 };
+static const char *walltercmd[] = {
+  "sh", "-c", "foot -e $HOME/newdwl/scripts/wallpaper.sh", NULL
+};
+
 static const char *screenshotcmd[] = {
   "sh", "-c", "$HOME/newdwl/scripts/screenshot.sh", NULL
 };
@@ -150,6 +154,7 @@ static const Key keys[] = {
   { MODKEY,                    XKB_KEY_space,           spawn,            {.v = menucmd2} },
   { MODKEY, XKB_KEY_Return,      spawn,            {.v = termcmd} },
   { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_w, spawn, {.v = wallpapercmd} },
+  { MODKEY, XKB_KEY_w, spawn, {.v = walltercmd} },
   { MODKEY,                    XKB_KEY_j,           focusstack,       {.i = +1} },
   { MODKEY,                    XKB_KEY_k,           focusstack,       {.i = -1} },
   { MODKEY,                    XKB_KEY_i,           incnmaster,       {.i = +1} },
