@@ -139,7 +139,9 @@ static const char *wallpapercmd[] = {
 static const char *walltercmd[] = {
   "sh", "-c", "foot -a wallpicker -e $HOME/newdwl/scripts/wallpaper.sh", NULL
 };
-
+static const char *wallrandcmd[] = {
+  "sh", "-c", "$HOME/newdwl/scripts/wallpaperfuz.sh random", NULL
+};
 static const char *screenshotcmd[] = {
   "sh", "-c", "$HOME/newdwl/scripts/screenshot.sh", NULL
 };
@@ -155,7 +157,8 @@ static const Key keys[] = {
   { MODKEY,                    XKB_KEY_space,           spawn,            {.v = menucmd2} },
   { MODKEY, XKB_KEY_Return,      spawn,            {.v = termcmd} },
   { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_w, spawn, {.v = wallpapercmd} },
-  { MODKEY, XKB_KEY_w, spawn, {.v = walltercmd} },
+  { MODKEY, XKB_KEY_w, spawn, {.v = wallrandcmd} },
+  { MODKEY|WLR_MODIFIER_CTRL, XKB_KEY_w, spawn, {.v = walltercmd} },
   /*keys for moving window in master stack layout */
   { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_j, movestack, {.i = +1} },
   { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_k,  movestack, {.i = -1} },
