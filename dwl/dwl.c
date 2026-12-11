@@ -395,10 +395,12 @@ static Monitor *xytomon(double x, double y);
 static void xytonode(double x, double y, struct wlr_surface **psurface,
 		Client **pc, LayerSurface **pl, double *nx, double *ny);
 static void zoom(const Arg *arg);
+
+/* my addons */
 static void shiftview(const Arg *arg); /* added for bracket shift workspaces*/
 static void shifttag(const Arg *arg); /* workspace switching with alt/shift/[] */
 static void shifttagview(const Arg *arg);
-
+static void movestack(const Arg *arg);
 
 /* variables */
 static pid_t child_pid = -1;
@@ -3317,8 +3319,18 @@ togglefloating(const Arg *arg)
 {
 	Client *sel = focustop(selmon);
 	/* return if fullscreen */
-	if (sel && !sel->isfullscreen)
+	if (sel && !sel->isfullscreen) {
 		setfloating(sel, !sel->isfloating);
+		/* when it becomes floating, shrink to 60% and center in the usable area */
+		if (sel->isfloating && sel->mon) {
+			int w = sel->mon->w.width * 6 / 10;
+			int h = sel->mon->w.height * 6 / 10;
+			resize(sel, (struct wlr_box){
+				.x = sel->mon->w.x + (sel->mon->w.width - w) / 2,
+				.y = sel->mon->w.y + (sel->mon->w.height - h) / 2,
+				.width = w, .height = h}, 0);
+		}
+	}
 }
 
 void
@@ -3355,7 +3367,9 @@ toggleview(const Arg *arg)
 	arrange(selmon);
 	printstatus();
 }
-/*change tags using bracket*/
+
+/* my addons */
+/* addon - change tags using bracket*/
 void
 shiftview(const Arg *arg)
 {
@@ -3371,7 +3385,7 @@ shiftview(const Arg *arg)
 	view(&a);
 }
 
-//shuffle active window rhrough tags
+// ADDON -shuffle active window rhrough tags
 void
 shifttag(const Arg *arg) /* send window, stay on current tag */
 {
@@ -3389,8 +3403,9 @@ shifttag(const Arg *arg) /* send window, stay on current tag */
 	printstatus();
 }
 
+/* ADDON - send window and follow it */
 void
-shifttagview(const Arg *arg) /* send window and follow it */
+shifttagview(const Arg *arg)
 {
 	Client *sel = focustop(selmon);
 	uint32_t cur;
@@ -3407,6 +3422,48 @@ shifttagview(const Arg *arg) /* send window and follow it */
 	view(&a);
 }
 
+/* addon - used to move a client ithin a tag */
+void
+movestack(const Arg *arg)
+{
+	Client *c = NULL, *sel = focustop(selmon);
+	struct wl_list *l;
+
+	if (!sel || sel->isfloating || sel->isfullscreen
+			|| !selmon->lt[selmon->sellt]->arrange)
+		return;
+
+	if (arg->i > 0) {
+		/* next visible tiled client */
+		for (l = sel->link.next; l != &clients; l = l->next) {
+			c = wl_container_of(l, c, link);
+			if (VISIBLEON(c, selmon) && !c->isfloating && !c->isfullscreen)
+				break;
+			c = NULL;
+		}
+		if (!c)
+			return;
+		wl_list_remove(&sel->link);
+		wl_list_insert(&c->link, &sel->link);       /* sel goes right after c */
+	} else {
+		/* previous visible tiled client */
+		for (l = sel->link.prev; l != &clients; l = l->prev) {
+			c = wl_container_of(l, c, link);
+			if (VISIBLEON(c, selmon) && !c->isfloating && !c->isfullscreen)
+				break;
+			c = NULL;
+		}
+		if (!c)
+			return;
+		wl_list_remove(&sel->link);
+		wl_list_insert(c->link.prev, &sel->link);   /* sel goes right before c */
+	}
+	arrange(selmon);
+}
+
+
+
+// default code
 void
 transactionapply(void)
 {

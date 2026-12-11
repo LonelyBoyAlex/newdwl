@@ -7,7 +7,8 @@ CACHE="$HOME/.cache/wallpreviews"
 
 # Open Foot when launched directly from dwl
 if [[ ! -t 0 || ! -t 1 ]]; then
-    exec foot -e "$0" --inside
+    #exec foot -e "$0" --inside
+    exec foot -a wallpicker -e "$0" --inside
 fi
 
 # Dependencies
@@ -33,7 +34,7 @@ get_preview() {
     if [[ ! -s "$preview" ]]; then
         temp="$preview.tmp.$$"
 
-        if img2sixel -w 1000 -h 550 -r bilinear -q auto \
+        if img2sixel -w 640 -h 360 -r bilinear -q auto \
             -p 256 -E fast -o "$temp" -- "$image" 2>/dev/null; then
             mv -f -- "$temp" "$preview"
         else
@@ -70,11 +71,10 @@ SELECTED=$(
     printf '%s\n' "${WALLPAPERS[@]}" |
     fzf \
         --prompt="Wallpaper > " \
-        --height=70% \
         --layout=reverse \
         --border \
         --header="Enter: Apply | Esc: Cancel" \
-        --preview-window='right,70%,border-left' \
+        --preview-window='right,60%,border-left' \
         --preview='bash -c '\''preview() {
             image="$1"
             key=$(printf "%s:%s" "$image" "$(stat -c %Y -- "$image")" | sha256sum | cut -d" " -f1)
@@ -94,7 +94,9 @@ SELECTED=$(
         }
         preview "$1"'\'' _ {}'
 )
-
+#
+        #--height=65% \
+#
 # Cancelled
 [[ -z "$SELECTED" ]] && exit 0
 [[ -f "$SELECTED" ]] || exit 1

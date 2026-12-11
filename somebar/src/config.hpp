@@ -7,9 +7,9 @@
 constexpr bool topbar = true;
 
 constexpr int paddingX = 10;
-constexpr int paddingY = 4;
-constexpr int marginY = 2;  // gap between bar and left/right screen edges
-constexpr int marginX = 10;  // gap between bar and the top (or bottom) screen edge
+constexpr int paddingY = 2; //4
+constexpr int marginX = 10;  // 10 gap between bar and left/right screen edges
+constexpr int marginY = 0;  // gap between bar and the top (or bottom) screen edge
 constexpr int underlineH = 2;  // underline thickness in px
 
 

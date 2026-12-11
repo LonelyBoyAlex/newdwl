@@ -25,6 +25,7 @@ static const Rule rules[] = {
   { "Gimp_EXAMPLE",     NULL,       0,            1,           -1 }, /* Start on currently visible tags floating, not tiled */
   { "firefox_EXAMPLE",  NULL,       1 << 8,       0,           -1 }, /* Start on ONLY tag "9" */
   { "xdg-desktop-portal-gtk",  NULL,  0,         1,          -1 },
+  { "wallpicker", NULL, 0, 1, -1 },
   /* default/example rule: can be changed but cannot be eliminated; at least one rule must exist */
 };
 
@@ -136,7 +137,7 @@ static const char *wallpapercmd[] = {
   "sh", "-c", "$HOME/newdwl/scripts/wallpaperfuz.sh", NULL
 };
 static const char *walltercmd[] = {
-  "sh", "-c", "foot -e $HOME/newdwl/scripts/wallpaper.sh", NULL
+  "sh", "-c", "foot -a wallpicker -e $HOME/newdwl/scripts/wallpaper.sh", NULL
 };
 
 static const char *screenshotcmd[] = {
@@ -155,21 +156,30 @@ static const Key keys[] = {
   { MODKEY, XKB_KEY_Return,      spawn,            {.v = termcmd} },
   { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_w, spawn, {.v = wallpapercmd} },
   { MODKEY, XKB_KEY_w, spawn, {.v = walltercmd} },
+  /*keys for moving window in master stack layout */
+  { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_j, movestack, {.i = +1} },
+  { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_k,  movestack, {.i = -1} },
+  { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_Up,    movestack, {.i = -1} },
+  { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_Down,  movestack, {.i = +1} },
+
   { MODKEY,                    XKB_KEY_j,           focusstack,       {.i = +1} },
   { MODKEY,                    XKB_KEY_k,           focusstack,       {.i = -1} },
+  { MODKEY,                    XKB_KEY_Right,           focusstack,       {.i = +1} },
+  { MODKEY,                    XKB_KEY_Left,           focusstack,       {.i = -1} },
+
   { MODKEY,                    XKB_KEY_i,           incnmaster,       {.i = +1} },
   { MODKEY,                    XKB_KEY_d,           incnmaster,       {.i = -1} },
   { MODKEY,                    XKB_KEY_h,           setmfact,         {.f = -0.05f} },
   { MODKEY,                    XKB_KEY_l,           setmfact,         {.f = +0.05f} },
-  { MODKEY|WLR_MODIFIER_SHIFT,XKB_KEY_Return,      zoom,             {0} },
+  { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_space,      zoom,             {0} },
   { MODKEY,                    XKB_KEY_Tab,         view,             {0} },
   { MODKEY, XKB_KEY_q,           killclient,       {0} },
   { MODKEY,                    XKB_KEY_t,           setlayout,        {.v = &layouts[0]} },
   { MODKEY,                    XKB_KEY_f,           setlayout,        {.v = &layouts[1]} },
   { MODKEY,                    XKB_KEY_m,           setlayout,        {.v = &layouts[2]} },
   //{ MODKEY,                    XKB_KEY_space,       setlayout,        {0} },
-  { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_space,       togglefloating,   {0} },
-  //{ MODKEY,                    XKB_KEY_e,           togglefullscreen, {0} },
+  { MODKEY, XKB_KEY_a,       togglefloating,   {0} },
+  { MODKEY|WLR_MODIFIER_SHIFT,                    XKB_KEY_f,           togglefullscreen, {0} },
   { MODKEY,                    XKB_KEY_e,           spawn, {.v = filemgr} },
   { MODKEY,                    XKB_KEY_0,           view,             {.ui = ~0} },
   { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_0,           tag,              {.ui = ~0} },
