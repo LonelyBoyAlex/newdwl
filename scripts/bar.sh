@@ -17,8 +17,8 @@ network() {
     state=$(nmcli -t -f STATE general 2>/dev/null)
 
     case "$state" in
-        connected*) echo "NET:Connected" ;;
-        *)          echo "NET:DISconnected" ;;
+        connected*) echo " : connected" ;;
+        *)          echo "󰤮 : no network" ;;
     esac
 }
 
