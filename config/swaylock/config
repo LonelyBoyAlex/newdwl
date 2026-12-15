@@ -1,0 +1,58 @@
+ignore-empty-password
+font="JetBrainsNerdFontMono"
+
+clock
+timestr=%R
+datestr=%a, %-d %b
+
+screenshots
+
+fade-in=0.2
+
+effect-blur=20x2
+#effect-greyscale
+effect-scale=0.3
+
+indicator
+indicator-radius=240
+indicator-thickness=20
+indicator-caps-lock
+
+# keypress highlight (the segment that lights up when you type): gruvbox gold
+key-hl-color=d79921
+
+separator-color=00000000
+
+# ring interior (translucent bg; state colors stay transparent so the ring shows the state)
+inside-color=28282899
+inside-clear-color=fabd2f00
+inside-caps-lock-color=83a59800
+inside-ver-color=ebdbb200
+inside-wrong-color=fb493400
+
+# ring itself: bg1
+ring-color=3c3836D9
+ring-clear-color=3c3836D9
+ring-caps-lock-color=3c3836D9
+ring-ver-color=3c3836D9
+ring-wrong-color=3c3836D9
+
+# inner line: only visible during special states
+line-color=00000000
+line-clear-color=fabd2fFF
+line-caps-lock-color=83a598FF
+line-ver-color=ebdbb2FF
+line-wrong-color=fb4934FF
+
+# text colors (alpha 00 = hidden for those states, same as your original)
+text-color=ebdbb2
+text-clear-color=fabd2f00
+text-ver-color=ebdbb200
+text-wrong-color=fb493400
+
+# backspace highlight
+bs-hl-color=fb4934FF
+caps-lock-key-hl-color=fabd2fFF
+caps-lock-bs-hl-color=fb4934FF
+disable-caps-lock-text
+text-caps-lock-color=83a598

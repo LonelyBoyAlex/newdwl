@@ -401,6 +401,9 @@ static void shiftview(const Arg *arg); /* added for bracket shift workspaces*/
 static void shifttag(const Arg *arg); /* workspace switching with alt/shift/[] */
 static void shifttagview(const Arg *arg);
 static void movestack(const Arg *arg);
+static void opacityiter(struct wlr_scene_buffer *buffer, int sx, int sy, void *data);
+static void setclientopacity(Client *c, float opacity);
+
 
 /* variables */
 static pid_t child_pid = -1;
@@ -1753,8 +1756,11 @@ focusclient(Client *c, LayerSurface *l, int lift)
 
 	if (focused_client && focused_client != c && !(c && client_is_unmanaged(c))) {
 		struct wlr_surface *s = client_surface(focused_client);
-		if (c)
+		if (c) {
 			client_set_border_color(focused_client, bordercolor);
+			setclientopacity(focused_client, opacity_unfocus);
+		}
+		// if c above adjusted for opacity change
 		if (s && s->mapped)
 			client_activate_surface(s, 0);
 		focused_client = NULL;
@@ -1778,8 +1784,10 @@ focusclient(Client *c, LayerSurface *l, int lift)
 	client_activate_surface(surface, 1);
 	motionnotify(0, NULL, 0, 0, 0, 0);
 
-	if (!client_is_unmanaged(c))
+		if (!client_is_unmanaged(c)) {
 		focused_client = c;
+		setclientopacity(c, opacity_focus);
+	}
 }
 
 void
@@ -2166,6 +2174,12 @@ mapnotify(struct wl_listener *listener, void *data)
 	c->image_capture_tree = c->type == XDGShell
 			? wlr_scene_xdg_surface_create(&c->image_capture_scene->tree, c->surface.xdg)
 			: wlr_scene_subsurface_tree_create(&c->image_capture_scene->tree, client_surface(c));
+	c->image_capture_tree = c->type == XDGShell
+			? wlr_scene_xdg_surface_create(&c->image_capture_scene->tree, c->surface.xdg)
+			: wlr_scene_subsurface_tree_create(&c->image_capture_scene->tree, client_surface(c));
+
+	/* start unfocused; focusclient() gives full opacity to whichever gets focus */
+	setclientopacity(c, opacity_unfocus);
 
 
 	/* Set initial monitor, tags, floating status, and focus:
@@ -3460,7 +3474,20 @@ movestack(const Arg *arg)
 	}
 	arrange(selmon);
 }
+/* addon - window opacity: set opacity on every buffer of a client's surface tree */
+void
+opacityiter(struct wlr_scene_buffer *buffer, int sx, int sy, void *data)
+{
+	wlr_scene_buffer_set_opacity(buffer, *(float *)data);
+}
 
+void
+setclientopacity(Client *c, float opacity)
+{
+	if (!c || !c->scene_surface)
+		return;
+	wlr_scene_node_for_each_buffer(&c->scene_surface->node, opacityiter, &opacity);
+}
 
 
 // default code

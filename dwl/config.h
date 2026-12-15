@@ -13,6 +13,8 @@ static const float bordercolor[]           = COLOR(0x665c54ff);
 static const float focuscolor[]            = COLOR(0xebdbb2ff);
 static const float urgentcolor[]           = COLOR(0xff0000ff);
 static const float fullscreen_bg[]         = {0.0f, 0.0f, 0.0f, 1.0f}; /* You can also use glsl colors */
+static const float opacity_focus   = 1.0f;
+static const float opacity_unfocus = 0.9f;
 
 /* tagging - TAGCOUNT must be no greater than 31 */
 #define TAGCOUNT (9)
