@@ -167,6 +167,8 @@ static const Key keys[] = {
   { MODKEY|WLR_MODIFIER_CTRL, XKB_KEY_w, spawn, {.v = walltercmd} },
 
   { MODKEY|WLR_MODIFIER_CTRL,                    XKB_KEY_l,           spawn,            {.v = lockcmd} },
+  { WLR_MODIFIER_LOGO,                    XKB_KEY_l,           spawn,            {.v = lockcmd} },
+
   /*keys for moving window in master stack layout */
   { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_j, movestack, {.i = +1} },
   { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_k,  movestack, {.i = -1} },
