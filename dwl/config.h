@@ -148,6 +148,10 @@ static const char *screenshotcmd[] = {
   "sh", "-c", "$HOME/newdwl/scripts/screenshot.sh", NULL
 };
 
+static const char *lockcmd[] = {
+  "sh", "-c", "swaylock -f", NULL
+};
+
 
 static const Key keys[] = {
   /* modifier                  key                  function          argument */
@@ -161,6 +165,8 @@ static const Key keys[] = {
   { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_w, spawn, {.v = wallpapercmd} },
   { MODKEY, XKB_KEY_w, spawn, {.v = wallrandcmd} },
   { MODKEY|WLR_MODIFIER_CTRL, XKB_KEY_w, spawn, {.v = walltercmd} },
+
+  { MODKEY|WLR_MODIFIER_CTRL,                    XKB_KEY_l,           spawn,            {.v = lockcmd} },
   /*keys for moving window in master stack layout */
   { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_j, movestack, {.i = +1} },
   { MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_k,  movestack, {.i = -1} },
