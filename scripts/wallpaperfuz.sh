@@ -3,7 +3,7 @@
 # usage: wallpaper.sh           choose with fuzzel
 #        wallpaper.sh random    pick one at random
 
-WALLPAPER_DIR="$HOME/dwllpapers"
+WALLPAPER_DIR="$HOME/Downloads/wallpapers/tokyonight"
 LINK="$HOME/newdwl/wallpaper.png"
 
 # Check dependencies (fuzzel is only needed for the menu)

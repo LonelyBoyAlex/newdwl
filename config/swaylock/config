@@ -18,41 +18,41 @@ indicator-radius=200
 indicator-thickness=12
 indicator-caps-lock
 
-# keypress highlight (the segment that lights up when you type): gruvbox gold
-key-hl-color=d79921
+# keypress highlight: tokyonight blue
+key-hl-color=7aa2f7
 
 separator-color=00000000
 
 # ring interior (translucent bg; state colors stay transparent so the ring shows the state)
-inside-color=28282899
-inside-clear-color=fabd2f00
-inside-caps-lock-color=83a59800
-inside-ver-color=ebdbb200
-inside-wrong-color=fb493400
+inside-color=1a1b2699
+inside-clear-color=e0af6800
+inside-caps-lock-color=7dcfff00
+inside-ver-color=bb9af700
+inside-wrong-color=f7768e00
 
-# ring itself: bg1
-ring-color=3c3836D9
-ring-clear-color=3c3836D9
-ring-caps-lock-color=3c3836D9
-ring-ver-color=3c3836D9
-ring-wrong-color=3c3836D9
+# ring itself
+ring-color=292e42D9
+ring-clear-color=292e42D9
+ring-caps-lock-color=292e42D9
+ring-ver-color=292e42D9
+ring-wrong-color=292e42D9
 
 # inner line: only visible during special states
 line-color=00000000
-line-clear-color=fabd2fFF
-line-caps-lock-color=83a598FF
-line-ver-color=ebdbb2FF
-line-wrong-color=fb4934FF
+line-clear-color=e0af68FF
+line-caps-lock-color=7dcfffFF
+line-ver-color=bb9af7FF
+line-wrong-color=f7768eFF
 
-# text colors (alpha 00 = hidden for those states, same as your original)
-text-color=ebdbb2
-text-clear-color=fabd2f00
-text-ver-color=ebdbb200
-text-wrong-color=fb493400
+# text colors (alpha 00 = hidden for those states)
+text-color=c0caf5
+text-clear-color=e0af6800
+text-ver-color=bb9af700
+text-wrong-color=f7768e00
 
 # backspace highlight
-bs-hl-color=fb4934FF
-caps-lock-key-hl-color=fabd2fFF
-caps-lock-bs-hl-color=fb4934FF
+bs-hl-color=f7768eFF
+caps-lock-key-hl-color=e0af68FF
+caps-lock-bs-hl-color=f7768eFF
 disable-caps-lock-text
-text-caps-lock-color=83a598
+text-caps-lock-color=7dcfff

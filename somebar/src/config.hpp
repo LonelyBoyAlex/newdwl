@@ -16,18 +16,8 @@ constexpr int underlineH = 2;  // underline thickness in px
 // See https://docs.gtk.org/Pango/type_func.FontDescription.from_string.html
 constexpr const char* font = "JetBrains Mono Nerd Font 12";
 
-//constexpr ColorScheme colorInactive = {Color(0xa8, 0x99, 0x84), Color(0x32, 0x30, 0x2f)};
-constexpr ColorScheme colorActive   = {Color(0xfa, 0xbd, 0x2f), Color(0x50, 0x49, 0x45)};
-
-//constexpr ColorScheme colorInactive = {Color(0x92, 0x83, 0x74), Color(0x32, 0x30, 0x2f)};
-//constexpr ColorScheme colorActive   = {Color(0x1d, 0x20, 0x21), Color(0xb5, 0x76, 0x14)};
-
-//constexpr ColorScheme colorInactive = {Color(0x92, 0x83, 0x74), Color(0x32, 0x30, 0x2f)};
-//constexpr ColorScheme colorActive   = {Color(0x1d, 0x20, 0x21), Color(0xb5, 0x76, 0x14)};
-
-constexpr ColorScheme colorInactive = {Color(0xfb, 0xf1, 0xc7), Color(0x28, 0x28, 0x28)};
-//constexpr ColorScheme colorActive   = {Color(0x32, 0x30, 0x2f), Color(0xfa, 0xbd, 0x2f)};
-
+constexpr ColorScheme colorActive   = {Color(0x7a, 0xa2, 0xf7), Color(0x29, 0x2e, 0x42)};
+constexpr ColorScheme colorInactive = {Color(0xc0, 0xca, 0xf5), Color(0x1a, 0x1b, 0x26)};
 
 constexpr const char* termcmd[] = {"foot", nullptr};
 
