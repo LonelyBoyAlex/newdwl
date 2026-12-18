@@ -10,7 +10,8 @@ static const unsigned int borderpx         = 1;  /* border pixel of windows */
 static const unsigned int snap             = 32; /* snap pixel */
 static const float rootcolor[]   = COLOR(0x1a1b26ff);
 static const float bordercolor[] = COLOR(0x292e42ff);
-static const float focuscolor[]  = COLOR(0x7aa2f7ff);
+static const float focuscolor[]  = COLOR(0xC0CAF5ff);
+ // ornange  ff9e64ff); //COLOR(0x7aa2f7ff);
 static const float urgentcolor[] = COLOR(0xf7768eff);
 static const float fullscreen_bg[]         = {0.0f, 0.0f, 0.0f, 1.0f}; /* You can also use glsl colors */
 static const float opacity_focus   = 1.0f;
@@ -122,7 +123,8 @@ static const enum libinput_config_tap_button_map button_map = LIBINPUT_CONFIG_TA
 static const char *termcmd[] = { "foot", NULL };
 static const char *menucmd[] = { "wmenu-run", NULL };
 static const char *menucmd2[] = { "fuzzel", NULL };
-static const char *filemgr[] = { "thunar", NULL };
+static const char *filemgr[] = { "nautilus", NULL };
+//static const char *filemgr[] = { "thunar", NULL };
 static const char *foxcmd[] = { "firefox", NULL };
 static const int gappx = 10;   /* gap between windows and to the screen edge */
 

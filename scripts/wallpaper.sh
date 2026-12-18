@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # wallpaper-picker — FZF + Sixel cache + swaybg
 
-WALLPAPER_DIR="$HOME/dwllpapers"
+#WALLPAPER_DIR="$HOME/dwllpapers"
+WALLPAPER_DIR="$HOME/Downloads/wallpapers/tokyonight"
 LINK="$HOME/newdwl/wallpaper.png"
 CACHE="$HOME/.cache/wallpreviews"
 
