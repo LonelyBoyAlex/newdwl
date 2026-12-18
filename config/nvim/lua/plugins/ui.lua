@@ -1,10 +1,53 @@
 local function enable_transparency()
-  vim.api.nvim_set_hl(0,"Normal",{bg="none"})
+  local groups = {
+    "Normal", "NormalNC", "NormalFloat",
+    "FloatBorder",
+    "SignColumn", "EndOfBuffer",
+    "WinSeparator", "VertSplit",
+    "NeoTreeNormal", "NeoTreeNormalNC", "NeoTreeEndOfBuffer",
+    "NeoTreeWinSeparator", "StatusLine", "StatusLineNC",
+  }
+  for _, g in ipairs(groups) do
+    vim.api.nvim_set_hl(0, g, { bg = "none" })
+  end
 end
+
 -- lua/plugins/ui.lua
 return {
 
   --  ── Theme ──────────────────────────────────────────────────────────
+  --
+  {
+    "folke/tokyonight.nvim",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      vim.cmd.colorscheme "tokyonight"
+      enable_transparency()
+    end,
+    opts = {},
+  },
+  --[[
+  {
+    "olimorris/onedarkpro.nvim",
+    priority = 1000, -- Ensure it loads first
+    config = function()
+      vim.cmd.colorscheme "onedark"
+      enable_transparency()
+    end,
+    opts = {}
+  },
+
+  {
+    "ellisonleao/gruvbox.nvim",
+    priority = 1000 ,
+    config = function()
+      vim.cmd.colorscheme "gruvbox"
+      enable_transparency()
+    end,
+    opts = {}
+  },
+
   --  {
     --    "catppuccin/nvim",
     --    name = "catppuccin",
@@ -26,7 +69,8 @@ return {
           --      vim.cmd.colorscheme("catppuccin")
           --    end,
           --  },
-          --[[{
+
+          {
             "loctvl842/monokai-pro.nvim",
             lazy = false,
             priority = 1000,
@@ -35,7 +79,7 @@ return {
                 transparent_background = true,
                 terminal_colors = true,
                 devicons = true,
-                filter = "machine", -- classic | octagon | pro | machine | ristretto | spectrum
+                filter = "octagon", --"machine", -- classic | octagon | pro | machine | ristretto | spectrum
                 inc_search = "background", -- underline | background
                 background_clear = {
                   "toggleterm",
@@ -61,18 +105,19 @@ return {
               vim.cmd.colorscheme("monokai-pro")
             end,
           },
-          ]]
+
           {
-            "ellisonleao/gruvbox.nvim",
-            priority = 1000 ,
+            "bitterhalt/neohellwal.nvim",
+            name = "neohellwal",
+            lazy = false,
+            priority = 1000,
+            opts = {},
             config = function()
-              vim.cmd.colorscheme "gruvbox"
+              vim.cmd([[colorscheme neohellwal) --brackets here
               enable_transparency()
             end,
-            opts = {}
           },
-
-
+          ]]
           --   -- ── Statusline ─────────────────────────────────────────────────────
           {
             "nvim-lualine/lualine.nvim",
@@ -80,9 +125,10 @@ return {
             config = function()
               require("lualine").setup({
                 options = {
-                  --theme = "catppuccin-mocha",
+                  theme = "tokyonight",
                   --theme = "monokai-pro"
-                  theme = "gruvbox"
+                  --theme = "neohellwal"
+                  --theme = "gruvbox"
                 },
                 sections = {
                   lualine_a = { "mode" },

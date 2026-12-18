@@ -3,8 +3,13 @@ dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 systemctl --user start dwl-session.target
 # polkit agent (mate-polkit: confirm the path with rpm -ql mate-polkit)
-for p in /usr/libexec/polkit-mate-authentication-agent-1 \
-         /usr/lib/mate-polkit/polkit-mate-authentication-agent-1; do
+#for p in /usr/libexec/polkit-mate-authentication-agent-1 \
+#         /usr/lib/mate-polkit/polkit-mate-authentication-agent-1; do
+#    [ -x "$p" ] && { "$p" <&- & break; }
+#done
+# polkit agent (gnome-polkit: confirm the path with rpm -ql mate-polkit)
+for p in /usr/libexec/polkit-gnome-authentication-agent-1 \
+         /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1; do
     [ -x "$p" ] && { "$p" <&- & break; }
 done
 

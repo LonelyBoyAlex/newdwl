@@ -1,11 +1,11 @@
 # Appearance & Layout
-font=JetBrains Mono Nerd Font 12
-width=340
-height=120
-margin=12
-padding=12
-border-size=2
-border-radius=0
+font=JetBrains Mono Nerd Font 14
+width=400
+height=180
+margin=8
+padding=16
+border-size=1
+border-radius=2
 icons=1
 max-icon-size=48
 anchor=top-right
@@ -17,22 +17,22 @@ ignore-timeout=0
 max-visible=5
 sort=-time
 
-# Gruvbox Dark Colors (Medium Contrast)
-background-color=#282828
-text-color=#ebdbb2
-border-color=#ebdbb2ff
-progress-color=over #458588
+# Tokyo Night Colors
+background-color=#1a1b26
+text-color=#c0caf5
+border-color=#bb9af7aa
+progress-color=over #ff9e64
 
 # Urgency Overrides
 [urgency=low]
-border-color=#ebdbb2ff
-text-color=#a89984
+border-color=#bb9af7aa
+text-color=#a9b1d6
 default-timeout=3000
 
 [urgency=normal]
-border-color=#ebdbb2ff
+border-color=#bb9af7aa
 
 [urgency=high]
-border-color=#fb4934
-text-color=#fbf1c7
+border-color=#ff9e64
+text-color=#c0caf5
 default-timeout=0
