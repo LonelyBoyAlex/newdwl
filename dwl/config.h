@@ -10,12 +10,12 @@ static const unsigned int borderpx         = 1;  /* border pixel of windows */
 static const unsigned int snap             = 32; /* snap pixel */
 static const float rootcolor[]   = COLOR(0x1a1b26ff);
 static const float bordercolor[] = COLOR(0x292e42ff);
-static const float focuscolor[]  = COLOR(0xC0CAF5ff);
+static const float focuscolor[]  = COLOR(0xAB8EE2ff); //0x4F6498ff); //C0CAF5
  // ornange  ff9e64ff); //COLOR(0x7aa2f7ff);
 static const float urgentcolor[] = COLOR(0xf7768eff);
 static const float fullscreen_bg[]         = {0.0f, 0.0f, 0.0f, 1.0f}; /* You can also use glsl colors */
 static const float opacity_focus   = 1.0f;
-static const float opacity_unfocus = 0.9f;
+static const float opacity_unfocus = 1.0f;
 
 /* tagging - TAGCOUNT must be no greater than 31 */
 #define TAGCOUNT (9)
@@ -26,9 +26,9 @@ static int log_level = WLR_ERROR;
 static const Rule rules[] = {
   /* app_id             title       tags mask     isfloating   monitor */
   { "Gimp_EXAMPLE",     NULL,       0,            1,           -1 }, /* Start on currently visible tags floating, not tiled */
-  { "firefox_EXAMPLE",  NULL,       1 << 8,       0,           -1 }, /* Start on ONLY tag "9" */
-  { "xdg-desktop-portal-gtk",  NULL,  0,         1,          -1 },
-  { "wallpicker", NULL, 0, 1, -1 },
+  { "firefox_EXAMPLE",  NULL,       2 << 9,       0,           -1 }, /* Start on ONLY tag "9" */
+  { "xdg-desktop-portal-gtk",  NULL,  0,          1,          -1 },
+  { "wallpicker",       NULL,       0,            1,          -1 },
   /* default/example rule: can be changed but cannot be eliminated; at least one rule must exist */
 };
 

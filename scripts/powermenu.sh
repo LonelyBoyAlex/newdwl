@@ -9,7 +9,7 @@ FONT="JetBrains Mono Nerd Font Propo:size=16"
 #FG="d4be98ff"
 #SEL_BG="d8a657ff"
 #SEL_FG="32302fff"
-#BORDER="ebdbb2ff"
+BORDER="ab8ee2ff"
 
 PROMPT="  Power:"
 LINES=4
@@ -44,7 +44,8 @@ FUZZEL_ARGS=(
     #--text-color="$FG"
     #--selection-color="$SEL_BG"
     #--selection-text-color="$SEL_FG"
-    #--border-color="$BORDER"
+    --border-color="$BORDER"
+    --width=20
     #--border-width=2
 )
 

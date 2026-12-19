@@ -9,7 +9,8 @@ CACHE="$HOME/.cache/wallpreviews"
 # Open Foot when launched directly from dwl
 if [[ ! -t 0 || ! -t 1 ]]; then
     #exec foot -e "$0" --inside
-    exec foot -a wallpicker -e "$0" --inside
+    exec foot -a wallpicker --window-size-pixels=1280x720 \
+      -e "$0" --inside
 fi
 
 # Dependencies

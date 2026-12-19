@@ -1,48 +1,84 @@
 #!/bin/sh
-dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=dwl
-systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+
+# ── Environment ──────────────────────────────────────
+export XDG_CURRENT_DESKTOP=dwl
+export XDG_SESSION_TYPE=wayland
+
+dbus-update-activation-environment --systemd \
+    WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE 2>/dev/null
+
+systemctl --user import-environment \
+    WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE 2>/dev/null
+
 systemctl --user start dwl-session.target
-# polkit agent (mate-polkit: confirm the path with rpm -ql mate-polkit)
-#for p in /usr/libexec/polkit-mate-authentication-agent-1 \
-#         /usr/lib/mate-polkit/polkit-mate-authentication-agent-1; do
-#    [ -x "$p" ] && { "$p" <&- & break; }
-#done
-# polkit agent (gnome-polkit: confirm the path with rpm -ql mate-polkit)
-for p in /usr/libexec/polkit-gnome-authentication-agent-1 \
-         /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1; do
-    [ -x "$p" ] && { "$p" <&- & break; }
+
+# ── Polkit ───────────────────────────────────────────
+for p in \
+    /usr/libexec/polkit-gnome-authentication-agent-1 \
+    /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+do
+    if [ -x "$p" ]; then
+        "$p" <&- &
+        break
+    fi
 done
 
+# ── Background services ─────────────────────────────
 swaybg -i "$HOME/newdwl/wallpaper.png" <&- &
-mako &
+mako <&- &
 
-pactl load-module module-switch-on-connect &
+# ── Audio ────────────────────────────────────────────
+if command -v pactl >/dev/null 2>&1; then
+    if ! pactl list short modules 2>/dev/null |
+        grep -q 'module-switch-on-connect'; then
+        pactl load-module module-switch-on-connect >/dev/null 2>&1
+    fi
+fi
 
+# ── Status functions ──────────────────────────────────
 network() {
     state=$(nmcli -t -f STATE general 2>/dev/null)
 
     case "$state" in
-        connected*) echo "NET:connected" ;;
-        *)          echo "NET:no network" ;;
+        connected*) printf 'NET:connected' ;;
+        *)          printf 'NET:offline' ;;
     esac
+}
+
+volume() {
+    vol=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null)
+
+    case "$vol" in
+        *MUTED*)  printf 'MUTE' ;;
+        Volume:*) printf '%s\n' "$vol" | awk '{printf "%.0f%%", $2 * 100}' ;;
+        *)        printf 'N/A' ;;
+    esac
+}
+
+brightness() {
+#    brt=$(brightnessctl -m 2>/dev/null | cut -d, -f5)
+    brt=$(brightnessctl -m 2>/dev/null | cut -d, -f4)
+    printf '%s' "${brt:-N/A}"
 }
 
 status() {
-    vol=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null)
-    case "$vol" in
-        *MUTED*) v="MUTE" ;;
-        *) v=$(echo "$vol" | awk '{printf "%.0f%%", $2*100}') ;;
-    esac
-
-    brt=$(brightnessctl -m 2>/dev/null | cut -d, -f4)
-
-    echo " $(network) | VOL:$v | BRT:$brt | $(date '+%a %d %b <b>%H:%M</b>') "
+    printf ' %s | VOL:%s | BRT:%s | %s ' \
+        "$(network)" \
+        "$(volume)" \
+        "$(brightness)" \
+        "$(date '+%a %d %b <b>%H:%M</b>')"
 }
 
+# ── Status updater ───────────────────────────────────
+(
+    sleep 1
 
+    while :; do
+        somebar -c status "$(status)"
+        sleep 2
+    done
+) <&- &
 
-( sleep 1; while :; do
-    somebar -c status "$(status)"
-    sleep 2
-  done ) <&- &
+# ── Launch somebar ───────────────────────────────────
 exec somebar
+
