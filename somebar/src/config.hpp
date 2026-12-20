@@ -4,6 +4,9 @@
 #pragma once
 #include "common.hpp"
 
+#define WTYPE "/usr/bin/wtype"
+#define MODKEY "alt"
+
 constexpr bool topbar = true;
 
 constexpr int paddingX = 10;
@@ -11,7 +14,6 @@ constexpr int paddingY = 2; //4
 constexpr int marginX = 10;  // 10 gap between bar and left/right screen edges
 constexpr int marginY = 0;  // gap between bar and the top (or bottom) screen edge
 constexpr int underlineH = 2;  // underline thickness in px
-
 
 // See https://docs.gtk.org/Pango/type_func.FontDescription.from_string.html
 constexpr const char* font = "JetBrains Mono Nerd Font 12";
@@ -29,5 +31,7 @@ static std::vector<std::string> tagNames = {
 };
 
 constexpr Button buttons[] = {
+	{ ClkTagBar,       BTN_LEFT,   view,       {0} },
+	{ ClkTagBar,       BTN_RIGHT,  tag,        {0} },
 	{ ClkStatusText,   BTN_RIGHT,  spawn,      {.v = termcmd} },
 };
