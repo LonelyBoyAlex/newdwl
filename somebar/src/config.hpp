@@ -22,7 +22,7 @@ constexpr const char* font = "JetBrains Mono Nerd Font 12";
 constexpr ColorScheme colorActive   = {Color(0xab, 0x8e, 0xe2), Color(0x29, 0x2e, 0x42)};
 constexpr ColorScheme colorInactive = {Color(0xc0, 0xca, 0xf5), Color(0x1a, 0x1b, 0x26)};
 
-constexpr const char* termcmd[] = {"foot", nullptr};
+constexpr const char* termcmd[] = {"fuzzel", nullptr};
 
 static std::vector<std::string> tagNames = {
 	"1", "2", "3",

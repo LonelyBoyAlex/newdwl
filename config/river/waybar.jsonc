@@ -1,0 +1,22 @@
+{
+  "layer": "top",
+  "margin-left": 8,
+"margin-right": 8,
+  "height": 24,
+  "modules-left": ["river/tags", "river/window"],
+  "modules-right": [ "network", "battery","pulseaudio", "backlight", "clock", "tray"],
+  // --- declarations --- //
+    "custom/appmenu": {
+    "format":"",
+    "on-click": "pidof rofi >/dev/null && killall rofi || rofi -show drun -theme ~/.config/river/wallpicker.rasi",
+    "tooltip": false,
+  },
+  "river/tags": { "num-tags": 9 },
+  "river/window": { "max-length": 1200 },
+  "pulseaudio": { "format": "VOL: {volume}%", "format-muted": "muted" },
+  "backlight": { "format": "BRT: {percent}%" },
+  "network": { "format-wifi": "connected", "format-ethernet": "ETH", "format-disconnected": "Offline" },
+  //"network": { "format-wifi": "{essid}", "format-ethernet": "ETH", "format-disconnected": "Offline" },
+  "battery": { "format": "BAT: {capacity}%" },
+  "clock": { "format": "{:%a %d %b  %H:%M}" }
+}

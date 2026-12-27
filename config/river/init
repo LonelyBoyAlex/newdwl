@@ -1,0 +1,113 @@
+#!/bin/sh
+# ~/.config/river/init  (river-classic)
+
+mod=Alt
+dir="$HOME/.config/river"
+cache="$HOME/.cache/hellwal"
+term="foot -c $dir/foot.ini"
+menu="rofi -show drun -theme $cache/river-rofi.rasi"
+menu2="fuzzel"
+
+map()  { riverctl map normal "$@"; }
+
+# --- environment (for portals / screen sharing) ---
+export XDG_CURRENT_DESKTOP=river
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+
+# --- apps (ported from dwl) ---
+scripts="$HOME/newdwl/scripts"
+map $mod Return spawn "$term"
+map $mod P spawn "wmenu-run"
+map $mod space spawn "$menu2"
+map $mod B spawn firefox
+map $mod E spawn nautilus
+map $mod BackSpace spawn "$scripts/powermenu.sh"
+map $mod+Control L spawn "swaylock -f"
+map Super L spawn "swaylock -f"
+map $mod Q close
+map $mod+Control Delete exit
+map Control+Alt BackSpace exit
+
+# --- focus / stack ---
+map $mod J focus-view next
+map $mod K focus-view previous
+map $mod Right focus-view next
+map $mod Left focus-view previous
+map $mod+Shift J swap next
+map $mod+Shift K swap previous
+map $mod+Shift Down swap next
+map $mod+Shift Up swap previous
+map $mod+Shift space zoom
+map $mod A toggle-float
+map $mod+Shift F toggle-fullscreen
+map $mod M toggle-fullscreen      # stand-in for monocle
+map $mod Comma focus-output previous
+map $mod Period focus-output next
+map $mod+Shift Comma send-to-output previous
+map $mod+Shift Period send-to-output next
+
+# --- layout ---
+map $mod H send-layout-cmd rivertile "main-ratio -0.05"
+map $mod L send-layout-cmd rivertile "main-ratio +0.05"
+map $mod I send-layout-cmd rivertile "main-count +1"
+map $mod D send-layout-cmd rivertile "main-count -1"
+
+# --- tags ---
+for i in 1 2 3 4 5 6 7 8 9; do
+    tag=$((1 << (i - 1)))
+    map $mod $i set-focused-tags $tag
+    map $mod+Shift $i set-view-tags $tag
+    map $mod+Control $i toggle-focused-tags $tag
+    map $mod+Control+Shift $i toggle-view-tags $tag
+done
+all=$(((1 << 9) - 1))
+map $mod 0 set-focused-tags $all
+map $mod+Shift 0 set-view-tags $all
+map $mod Tab focus-previous-tags
+
+# prev/next tag (needs river-shifttags)
+map $mod bracketleft  spawn "river-shifttags --num-tags 9 --shifts -1"
+map $mod bracketright spawn "river-shifttags --num-tags 9 --shifts 1"
+
+# --- brightness / volume ---
+map Super bracketleft  spawn "brightnessctl set 5%-"
+map Super bracketright spawn "brightnessctl set +5%"
+for m in normal locked; do
+    riverctl map -repeat $m None XF86MonBrightnessDown spawn "brightnessctl set 5%-"
+    riverctl map -repeat $m None XF86MonBrightnessUp   spawn "brightnessctl set +5%"
+    riverctl map -repeat $m None XF86AudioLowerVolume  spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+    riverctl map -repeat $m None XF86AudioRaiseVolume  spawn "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"
+    riverctl map $m None XF86AudioMute spawn "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+done
+
+# --- wallpaper / screenshot ---
+map $mod W spawn "$dir/theme.sh"
+map $mod+Shift W spawn "$dir/theme.sh pick"
+#map $mod+Control W spawn "foot -a wallpicker -e $scripts/wallpaper.sh"
+riverctl map normal None Print spawn "$scripts/screenshot.sh"
+map $mod+Shift S spawn "$scripts/screenshot.sh"
+#riverctl rule-add -app-id wallpicker float
+riverctl rule-add -app-id xdg-desktop-portal-gtk float
+
+# --- mouse ---
+riverctl map-pointer normal $mod BTN_LEFT move-view
+riverctl map-pointer normal $mod BTN_RIGHT resize-view
+riverctl map-pointer normal $mod BTN_MIDDLE toggle-float
+
+# --- behaviour ---
+riverctl set-repeat 35 300
+riverctl focus-follows-cursor normal
+riverctl default-attach-mode bottom
+riverctl border-width 1
+
+# --- display scaling ---
+wlr-randr --output eDP-1 --mode 1920x1080 --scale 1.25
+# --- autostart ---
+pgrep -x awww-daemon >/dev/null || awww-daemon &
+"$dir/theme.sh" restore      # generates colors before apps start
+waybar -c "$dir/waybar.jsonc" -s "$dir/waybar.css" &
+mako -c "$cache/river-mako" &
+
+# --- layout generator (keep last) ---
+riverctl default-layout rivertile
+exec rivertile -view-padding 4 -outer-padding 4

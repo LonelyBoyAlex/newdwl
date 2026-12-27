@@ -1,0 +1,76 @@
+@import "../../.cache/hellwal/river-waybar.css";
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 16px;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background: alpha(@color0, 0.75);
+  color: @fg;
+  min-height: 0px;
+}
+
+#tags button {
+  padding: 0px 4px;
+  color: alpha(@fg,0.1);
+}
+
+#tags button.occupied {
+  color: @color14;
+}
+
+#tags button.focused {
+  background-color: alpha(@color7, 0.7);
+  border-bottom: 2px solid @color7;
+  font-weight: 800;
+  color: @bg;
+}
+
+#tags button.urgent {
+  background: @urgent;
+  color: @bg;
+}
+
+#window,
+#pulseaudio,
+#backlight,
+#network,
+#battery,
+#clock,
+#tray {
+  padding: 0px 8px;
+}
+
+#window {
+  background-color: alpha(@color3, 0.4);
+  border-bottom: 2px solid @color3;
+}
+
+#pulseaudio {
+  background-color: alpha(@color6, 0.7);
+  border-bottom: 2px solid @color6;
+}
+
+#backlight
+ {
+  background-color: alpha(@color2, 0.7);
+  border-bottom: 2px solid @color2;
+}
+#network{
+  background-color: alpha(@color4, 0.2);
+  border-bottom: 2px solid @color4;
+}
+#battery{
+  background-color: alpha(@color5, 0.5);
+  border-bottom: 2px solid @color5;
+}
+#clock{
+  background-color: alpha(@color7, 1);
+  border-bottom: 2px solid @color7;
+  font-weight: 800;
+  color: @bg;
+}
