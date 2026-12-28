@@ -1,0 +1,44 @@
+@import "~/.cache/hellwal/mangobar-colors.css";
+
+/* font-* is global only; size is in points (12pt ~ 16px) */
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 16px;
+    color: @fg;
+    border-radius: 0;
+    padding: 0px 12px;
+    margin: 0px;
+}
+
+/* mix() keeps the bar's middle fill correctly premultiplied */
+#bar {
+    background: linear-gradient(to top, mix(@bar_base, transparent, 0.3), mix(@bar_base, transparent, 0.3));
+    margin: 0px 12px;
+}
+
+/* tags */
+#tags          { padding: 0px 6px; background-color: @color0_b3; }
+#tags.empty    { color: @tag_dim; }
+#tags.occupied { color: @color14_bg4; }
+#tags.active   { background-color: @color4_b3; color: @fg; }
+#tags.urgent   { background-color: @urgent; color: @bg; }
+
+#title      { background-color: @color3_cc; }
+#volume     { background-color: @color6_cc; }
+#brightness { background-color: @color2_cc; }
+#network    { background-color: @color4_cc; }
+#battery    { background-color: @color5_cc; }
+#clock      { background-color: @color7;    color: @bg; }
+#tray       { background-color: @color0_b3; }
+
+#custom-appmenu {
+    background-color: @color7_cc;
+    color: @bg;
+}
+
+#custom-mpris {
+    background-color: @color14_66;
+    color: @color7;
+    padding: 0px 4px;
+    margin: 0px 4px;
+}

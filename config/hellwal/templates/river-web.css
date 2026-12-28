@@ -1,0 +1,11 @@
+@-moz-document url-prefix("http") {
+  :root, body { background-color: %%background%% !important; color: %%foreground%% !important; }
+  div, main, section, article, header, footer, nav, aside, table, tr, td, ul, li {
+    background-color: transparent !important; color: inherit !important;
+    border-color: %%color8%% !important;
+  }
+  a, a * { color: %%color4%% !important; }
+  input, textarea, select, button, pre, code {
+    background-color: %%color0%% !important; color: %%foreground%% !important;
+  }
+}

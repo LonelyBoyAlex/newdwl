@@ -33,15 +33,16 @@ case "$1" in
 esac
 [ -f "$img" ] || { notify-send "theme.sh" "no wallpaper (put some in $walls)"; exit 1; }
 
+(
+    n=0
+    until awww query >/dev/null 2>&1 || [ $n -ge 20 ]; do sleep 0.1; n=$((n+1)); done
+    awww img "$img" --transition-type wave --transition-angle 90 --transition-duration 2
+) &
 hellwal -i "$img" || exit 1
 echo "$img" > "$last"
 
 sh "$cache/river-colors.sh"
 pkill -USR2 -x waybar
 makoctl reload 2>/dev/null
-
-(
-    n=0
-    until awww query >/dev/null 2>&1 || [ $n -ge 20 ]; do sleep 0.1; n=$((n+1)); done
-    awww img "$img" --transition-type center --transition-duration 1.5
-) &
+ln -sf ~/.cache/hellwal/colors.json ~/.cache/wal/colors.json
+pywalfox update

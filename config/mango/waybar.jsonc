@@ -1,0 +1,82 @@
+{
+  "layer": "top",
+  // "position":"bottom",
+  "margin-left": 12,
+  "margin-right": 12,
+  "height": 24,
+  "modules-left": ["custom/appmenu","river/tags", "river/window"],
+  "modules-center": ["mpris"],
+  "modules-right": [ "network", "battery","pulseaudio", "backlight", "clock", "tray"],
+  // --- declarations --- //
+  "custom/appmenu": {
+    "format":"",
+    "on-click": "pidof rofi >/dev/null && killall rofi || rofi -show drun -theme ~/.config/river/wallpicker.rasi",
+    "tooltip": false,
+  },
+  "river/tags": { "num-tags": 9 },
+  "river/window": { "max-length": 1200 },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "scroll-step": 5,
+    "format-icons": {
+      "headphone": "",
+      "hands-free": "",
+      "headset": "",
+      "phone": "",
+      "portable": "",
+      "car": "",
+      "default": ["", "", ""]
+    },
+    "format-muted": " muted"
+  },
+  "backlight": {
+    "format": "{icon} {percent}%",
+    "format-icons": ["󰃞", "󰃝", "󰃟", "󰃠"]
+  },
+  "network": { "format-wifi": "  connected", "format-ethernet": "󰈁 connected", "format-disconnected": "󱚢 offline" },
+  //"network": { "format-wifi": "{essid}", "format-ethernet": "ETH", "format-disconnected": "Offline" },
+  "battery": { "format": "{icon} {capacity}%",
+    "format-charging": " charging",
+    "format-plugged": " charging",
+    "format-full": " Full",
+    "format-icons": [
+      "󰂎",
+      "󰁺",
+      "󰁻",
+      "󰁼",
+      "󰁽",
+      "󰁾",
+      "󰁿",
+      "󰂀",
+      "󰂁",
+      "󰂂",
+      "󰁹"]
+  },
+  "clock": { "format": "{:%a %d %b  %H:%M}" },
+  "mpris": {
+    "format": " {status_icon} {dynamic}",
+    //"format-playing": "{player_icon} {dynamic}",
+    "max-length": 40,
+    "player-icons": {
+      "default": "󰎆",
+      "mpv": "",
+      "firefox": "",
+      "youtube-music": "󰎆",
+      "celluloid":"",
+      "vlc":""
+    },
+    "status-icons": {
+      "paused": "",
+      "playing": "",
+      "default":"󰎆",
+      "stopped":"󰎆"
+    },
+    "expand":true,
+    "rotate":0
+  },
+  "tray": {
+    "icon-size": 24,
+    "rotate": 0,
+    "spacing": 4,
+  }
+}

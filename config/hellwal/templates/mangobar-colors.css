@@ -1,0 +1,17 @@
+/* hellwal template: colors with alpha, as #RRGGBBAA */
+@define-color bg #%%background.hex%%;
+@define-color fg #%%foreground.hex%%;
+@define-color urgent #%%color1.hex%%;
+@define-color bar_base #%%color0.hex%%;
+@define-color color7 #%%color7.hex%%;
+@define-color color14 #%%color14.hex%%;
+@define-color tag_dim #%%foreground.hex%%1a;
+@define-color color0_b3 #%%color0.hex%%b3;
+@define-color color2_cc #%%color2.hex%%cc;
+@define-color color3_cc #%%color3.hex%%cc;
+@define-color color4_b3 #%%color4.hex%%b3;
+@define-color color4_cc #%%color4.hex%%cc;
+@define-color color5_cc #%%color5.hex%%cc;
+@define-color color6_cc #%%color6.hex%%cc;
+@define-color color7_cc #%%color7.hex%%cc;
+@define-color color14_66 #%%color14.hex%%66;

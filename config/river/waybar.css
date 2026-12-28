@@ -9,7 +9,7 @@
 }
 
 window#waybar {
-  background: alpha(@color0, 0.75);
+  background: alpha(@color0, 0.9);
   color: @fg;
   min-height: 0px;
 }
@@ -21,13 +21,14 @@ window#waybar {
 
 #tags button.occupied {
   color: @color14;
+  font-weight: 800;
 }
 
 #tags button.focused {
-  background-color: alpha(@color7, 0.7);
-  border-bottom: 2px solid @color7;
+  background-color: alpha(@color4, 0.7);
+  border-bottom: 2px solid @color4;
   font-weight: 800;
-  color: @bg;
+  color: @fg;
 }
 
 #tags button.urgent {
@@ -42,30 +43,30 @@ window#waybar {
 #battery,
 #clock,
 #tray {
-  padding: 0px 8px;
+  padding: 0px 12px;
 }
 
 #window {
-  background-color: alpha(@color3, 0.4);
+  background-color: alpha(@color3, 0.8);
   border-bottom: 2px solid @color3;
 }
 
 #pulseaudio {
-  background-color: alpha(@color6, 0.7);
+  background-color: alpha(@color6, 0.8);
   border-bottom: 2px solid @color6;
 }
 
 #backlight
- {
-  background-color: alpha(@color2, 0.7);
+{
+  background-color: alpha(@color2, 0.8);
   border-bottom: 2px solid @color2;
 }
 #network{
-  background-color: alpha(@color4, 0.2);
+  background-color: alpha(@color4, 0.8);
   border-bottom: 2px solid @color4;
 }
 #battery{
-  background-color: alpha(@color5, 0.5);
+  background-color: alpha(@color5, 0.8);
   border-bottom: 2px solid @color5;
 }
 #clock{
@@ -73,4 +74,25 @@ window#waybar {
   border-bottom: 2px solid @color7;
   font-weight: 800;
   color: @bg;
+}
+#custom-appmenu {
+  background-color: alpha(@color7, 0.8);
+  border-bottom: 2px solid @color7;
+  padding:0px 2rem 0px 1.8rem;
+  font-weight:800;
+  font-size:18px;
+  color:@bg;
+}
+#mpris {
+  color:@color7;
+  background-color: alpha(@color14, 0.4);
+  border-bottom: 2px solid @color14;
+  padding: 0px;
+  margin:0px 0.25rem;
+}
+
+#mpris.paused{
+  color:@fg;
+  background-color: alpha(@color0, 0.4);
+  border-bottom: 2px solid @color0;
 }

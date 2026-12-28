@@ -6,24 +6,24 @@ dir="$HOME/.config/river"
 cache="$HOME/.cache/hellwal"
 term="foot -c $dir/foot.ini"
 menu="rofi -show drun -theme $cache/river-rofi.rasi"
-menu2="fuzzel"
+menu2="fuzzel --config $HOME/.config/river/river-fuzzel.ini"
 
 map()  { riverctl map normal "$@"; }
 
 # --- environment (for portals / screen sharing) ---
 export XDG_CURRENT_DESKTOP=river
-dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=river
 
 # --- apps (ported from dwl) ---
-scripts="$HOME/newdwl/scripts"
+scripts="$HOME/.config/river/scripts"
 map $mod Return spawn "$term"
-map $mod P spawn "wmenu-run"
+#map $mod P spawn "wmenu-run"
 map $mod space spawn "$menu2"
 map $mod B spawn firefox
 map $mod E spawn nautilus
 map $mod BackSpace spawn "$scripts/powermenu.sh"
-map $mod+Control L spawn "swaylock -f"
-map Super L spawn "swaylock -f"
+map $mod+Control L spawn "swaylock -f -C $HOME/.cache/hellwal/river-swaylock"
+map Super L spawn "swaylock -f -C $HOME/.cache/hellwal/river-swaylock"
 map $mod Q close
 map $mod+Control Delete exit
 map Control+Alt BackSpace exit
@@ -39,8 +39,8 @@ map $mod+Shift Down swap next
 map $mod+Shift Up swap previous
 map $mod+Shift space zoom
 map $mod A toggle-float
-map $mod+Shift F toggle-fullscreen
-map $mod M toggle-fullscreen      # stand-in for monocle
+map $mod F toggle-fullscreen
+#map $mod M toggle-fullscreen      # stand-in for monocle
 map $mod Comma focus-output previous
 map $mod Period focus-output next
 map $mod+Shift Comma send-to-output previous
@@ -98,7 +98,19 @@ riverctl map-pointer normal $mod BTN_MIDDLE toggle-float
 riverctl set-repeat 35 300
 riverctl focus-follows-cursor normal
 riverctl default-attach-mode bottom
-riverctl border-width 1
+riverctl border-width 2
+
+# ---=> changing tags <=---
+rm -f "${XDG_RUNTIME_DIR:-/tmp}/river-tag"
+for i in 1 2 3 4 5 6 7 8 9; do
+    map $mod $i spawn "$dir/tag.sh go $i"
+done
+map $mod Tab spawn "$dir/tag.sh back"
+map $mod bracketleft  spawn "$dir/tag.sh prev"
+map $mod bracketright spawn "$dir/tag.sh next"
+map $mod+Shift bracketleft  spawn "$dir/tag.sh send-prev"
+map $mod+Shift bracketright spawn "$dir/tag.sh send-next"
+
 
 # --- display scaling ---
 wlr-randr --output eDP-1 --mode 1920x1080 --scale 1.25
@@ -106,8 +118,9 @@ wlr-randr --output eDP-1 --mode 1920x1080 --scale 1.25
 pgrep -x awww-daemon >/dev/null || awww-daemon &
 "$dir/theme.sh" restore      # generates colors before apps start
 waybar -c "$dir/waybar.jsonc" -s "$dir/waybar.css" &
-mako -c "$cache/river-mako" &
+mako -c "$cache/river-mako-colors" &
+udiskie --tray &
 
 # --- layout generator (keep last) ---
 riverctl default-layout rivertile
-exec rivertile -view-padding 4 -outer-padding 4
+exec rivertile -view-padding 6 -outer-padding 6

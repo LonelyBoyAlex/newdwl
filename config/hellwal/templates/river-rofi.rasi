@@ -1,0 +1,32 @@
+* {
+  active-background: #%% color2.hex %%e2;
+  active-foreground: #%% foreground.hex %%;
+  normal-foreground: #%% foreground.hex %%;
+  urgent-background: #%% color1.hex %%e2;
+  urgent-foreground: #%% foreground.hex %%;
+  alternate-active-background: #%% background.hex %%e2;
+  alternate-active-foreground: #%% foreground.hex %%;
+  alternate-normal-foreground: #%% foreground.hex %%;
+  alternate-urgent-background: #%% background.hex %%;
+  alternate-urgent-foreground: #%% foreground.hex %%;
+  selected-active-background: #%% color1.hex %%e2;
+  selected-active-foreground: #%% foreground.hex %%;
+  selected-normal-background: #%% color6.hex %%e2;
+  selected-normal-foreground: #%% foreground.hex %%;
+  selected-urgent-background: #%% color3.hex %%e2;
+  selected-urgent-foreground: #%% foreground.hex %%;
+spacing: 8px;
+borcol: @selected-active-foreground;
+bg: #%%background%%;
+fg: #%%foreground%%;
+ac: #%%color4%%;
+font: "JetBrainsMono Nerd Font 11";
+      background-color: @bg;
+      text-color: @fg;
+}
+window { width: 32%; border: 2px; border-color: @ac; }
+inputbar { padding: 8px; children: [ prompt, entry ]; spacing: 8px; }
+listview { lines: 8; }
+element { padding: 4px 8px; }
+element selected { background-color: @ac; text-color: @bg; }
+element-text { background-color: inherit; text-color: inherit; }

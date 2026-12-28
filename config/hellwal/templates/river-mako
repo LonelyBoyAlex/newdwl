@@ -1,0 +1,6 @@
+font=JetBrainsMono Nerd Font 14
+background-color=%%background%%
+text-color=%%foreground%%
+border-color=%%color4%%
+border-size=2
+default-timeout=5000

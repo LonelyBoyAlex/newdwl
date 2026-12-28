@@ -1,0 +1,53 @@
+{
+    "layer": "top",
+    "height": 24,
+
+    "modules-left": ["custom/appmenu", "workspaces", "window"],
+    "modules-center": ["custom/mpris"],
+    "modules-right": ["network", "battery", "pulseaudio", "backlight", "clock", "tray"],
+
+    "custom/appmenu": {
+        "format": "",
+        "on-click": "pidof rofi >/dev/null && killall rofi || rofi -show drun -theme ~/.config/river/wallpicker.rasi"
+    },
+    "workspaces": {
+        "hide-empty": true,
+        "on-click": "activate",
+        "on-click-right": "toggle"
+    },
+    // max-length is in pixels here, not characters
+    "window": { "format": "{}", "max-length": 600 },
+    "custom/mpris": {
+        "exec": "sh ~/.config/mangobar/mpris.sh",
+        "interval": 1,
+        "format": "{}",
+        "max-length": 400,
+        "on-click": "playerctl play-pause",
+        "on-click-middle": "playerctl previous",
+        "on-click-right": "playerctl next"
+    },
+    "network": {
+        "format-wifi": "  connected",
+        "format-ethernet": "󰈁 connected",
+        "format-disconnected": "󱚢 offline"
+    },
+    "battery": {
+        "format": "{icon} {percent}%",
+        "icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "icon-charging": "",
+        "icon-full": ""
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": " muted",
+        "icons": ["", "", ""],
+        "scroll-step": 5,
+        "max-volume": 100
+    },
+    "backlight": {
+        "format": "{icon} {percent}%",
+        "icons": ["󰃞", "󰃝", "󰃟", "󰃠"]
+    },
+    "clock": { "format": "{:L%a %d %b  %H:%M}" },
+    "tray": { "icon-size": 20, "spacing": 4 }
+}

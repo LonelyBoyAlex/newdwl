@@ -21,8 +21,8 @@ alias pamcan pacman
 alias ls 'eza --icons'
 alias clear "printf '\033[2J\033[3J\033[1;1H'"
 alias q 'qs -c ii'
-alias pi 'sudo dnf install -y '
-#alias pi 'yay -S --needed '
+#alias pi 'sudo dnf install -y '
+alias pi 'yay -S --needed '
 alias piq 'yay -S --noconfirm --needed '
 alias pmi 'sudo pacman -S --needed '
 alias clch 'sudo pacman -Scc'
@@ -59,7 +59,7 @@ zoxide init fish | source
 if status is-login
   if test -z "$DISPLAY" -a "$XDG_VTNR" = 1
     #exec startx
-    #bash ~/.local/bin/tty-session.sh
-    exec $HOME/newdwl/scripts/startuptwm.sh
-  end
+    bash ~/.local/bin/tty-session.sh
+    #exec $HOME/newdwl/scripts/startuptwm.sh
+     end
 end

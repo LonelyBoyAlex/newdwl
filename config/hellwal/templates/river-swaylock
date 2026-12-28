@@ -1,0 +1,58 @@
+ignore-empty-password
+font="JetBrainsNerdFontMono"
+
+clock
+timestr=%R
+datestr=%a, %-d %b
+
+screenshots
+
+fade-in=0.2
+
+effect-blur=20x6
+#effect-greyscale
+effect-scale=0.3
+
+indicator
+indicator-radius=200
+indicator-thickness=12
+indicator-caps-lock
+
+# keypress highlight: accent
+key-hl-color=%%color15.hex%%
+
+separator-color=00000000
+
+# ring interior (translucent bg; state colors stay transparent so the ring shows the state)
+inside-color=%%background.hex%%99
+inside-clear-color=%%color3.hex%%00
+inside-caps-lock-color=%%color6.hex%%00
+inside-ver-color=%%color5.hex%%00
+inside-wrong-color=%%color1.hex%%00
+
+# ring itself
+ring-color=%%color8.hex%%D9
+ring-clear-color=%%color8.hex%%D9
+ring-caps-lock-color=%%color8.hex%%D9
+ring-ver-color=%%color8.hex%%D9
+ring-wrong-color=%%color8.hex%%D9
+
+# inner line: only visible during special states
+line-color=000000a2
+line-clear-color=%%color3.hex%%FF
+line-caps-lock-color=%%color6.hex%%FF
+line-ver-color=%%color5.hex%%FF
+line-wrong-color=%%color1.hex%%FF
+
+# text colors (alpha 00 = hidden for those states)
+text-color=%%foreground.hex%%
+text-clear-color=%%color3.hex%%00
+text-ver-color=%%color5.hex%%00
+text-wrong-color=%%color1.hex%%00
+
+# backspace highlight
+bs-hl-color=%%color1.hex%%FF
+caps-lock-key-hl-color=%%color3.hex%%FF
+caps-lock-bs-hl-color=%%color1.hex%%FF
+disable-caps-lock-text
+text-caps-lock-color=%%color6.hex%%
