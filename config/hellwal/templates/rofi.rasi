@@ -28,5 +28,6 @@
 
     bgcol: transparent;
     borcol: @selected-active-foreground;
+    color4: #%% color4.hex %%;
 }
 

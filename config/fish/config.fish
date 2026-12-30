@@ -11,7 +11,10 @@ if status is-interactive
     set fish_greeting
 
 end
-
+# if it is river then use that starhsip
+if pgrep -x river >/dev/null
+    set -gx STARSHIP_CONFIG ~/.config/river/river-starship.toml
+end
 starship init fish | source
 #if test -f ~/.local/state/quickshell/user/generated/terminal/sequences.txt
 #    cat ~/.local/state/quickshell/user/generated/terminal/sequences.txt
@@ -59,7 +62,8 @@ zoxide init fish | source
 if status is-login
   if test -z "$DISPLAY" -a "$XDG_VTNR" = 1
     #exec startx
-    bash ~/.local/bin/tty-session.sh
+    exec mango
+    #bash ~/.local/bin/tty-session.sh
     #exec $HOME/newdwl/scripts/startuptwm.sh
      end
 end

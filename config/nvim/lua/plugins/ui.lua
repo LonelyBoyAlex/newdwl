@@ -17,17 +17,57 @@ return {
 
   --  ── Theme ──────────────────────────────────────────────────────────
   --
-  {
-    "folke/tokyonight.nvim",
-    lazy = false,
-    priority = 1000,
-    config = function()
-      vim.cmd.colorscheme "tokyonight"
-      enable_transparency()
-    end,
-    opts = {},
-  },
+{
+  "bitterhalt/neohellwal.nvim",
+  name = "neohellwal",
+  lazy = false,
+  priority = 1000,
+  config = function()
+    require("neohellwal").setup({
+      transparent_background = false,
+      dim_inactive = false,
+      no_italic = true,
+
+      custom_colors = function(C)
+        local U = require("neohellwal.utils.color")
+        local muted = U.blend(C.foreground, C.background, 0.7) -- raise for brighter
+        return {
+          all = {
+            comment = muted, -- also line numbers + sign column
+            inlay_hints = muted,
+            unnecessary = muted,
+            specialcomment = muted,
+          },
+        }
+      end,
+
+      custom_highlights = function(C)
+        return {
+          all = {
+            CursorLineNr = { fg = C.foreground, style = { "bold" } },
+            Visual = { bg = C.foreground, fg = C.background },
+            IblIndent = { fg = C.color8 },
+            IblScope = { fg = C.foreground },
+          },
+        }
+      end,
+    })
+    vim.cmd.colorscheme("neohellwal")
+  end,
+},
   --[[
+
+          {
+            "bitterhalt/neohellwal.nvim",
+            name = "neohellwal",
+            lazy = false,
+            priority = 1000,
+            opts = {},
+            config = function()
+              vim.cmd([[colorscheme neohellwal) --brackets here
+              enable_transparency()
+            end,
+          },
   {
     "olimorris/onedarkpro.nvim",
     priority = 1000, -- Ensure it loads first
@@ -105,18 +145,17 @@ return {
               vim.cmd.colorscheme("monokai-pro")
             end,
           },
+  {
+    "folke/tokyonight.nvim",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      vim.cmd.colorscheme "tokyonight-storm"
+      enable_transparency()
+    end,
+    opts = {},
+  },
 
-          {
-            "bitterhalt/neohellwal.nvim",
-            name = "neohellwal",
-            lazy = false,
-            priority = 1000,
-            opts = {},
-            config = function()
-              vim.cmd([[colorscheme neohellwal) --brackets here
-              enable_transparency()
-            end,
-          },
           ]]
           --   -- ── Statusline ─────────────────────────────────────────────────────
           {
@@ -125,9 +164,9 @@ return {
             config = function()
               require("lualine").setup({
                 options = {
-                  theme = "tokyonight",
+                  --theme = "tokyonight",
                   --theme = "monokai-pro"
-                  --theme = "neohellwal"
+                  theme = "neohellwal"
                   --theme = "gruvbox"
                 },
                 sections = {
